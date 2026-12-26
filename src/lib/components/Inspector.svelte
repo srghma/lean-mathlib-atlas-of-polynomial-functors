@@ -6,6 +6,7 @@
 	import type { GroupDef, NodeDef } from '#lib/types.js';
 	import type { NodeConnection } from '#lib/graph.js';
 	import { KIND_META } from '#lib/data/meta.js';
+	import { renderInlineMath } from '#lib/markdown.js';
 	import Badge from './ui/Badge.svelte';
 	import Button from './ui/Button.svelte';
 	import CodeBlock from './ui/CodeBlock.svelte';
@@ -117,7 +118,10 @@
 						>
 							<div class="min-w-0">
 								<div class="truncate font-mono text-xs font-semibold text-emerald-950">{item.node.name}</div>
-								<div class="truncate text-[11px] text-emerald-700/80">{item.node.tagline.replace(/\$/g, '')}</div>
+								<div class="truncate text-[11px] text-emerald-700/80 [&_.katex]:text-[1em]">
+									<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+									{@html renderInlineMath(item.node.tagline)}
+								</div>
 							</div>
 							<span class="shrink-0 rounded border border-emerald-200 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-emerald-800">
 								{item.label}
@@ -145,7 +149,10 @@
 						>
 							<div class="min-w-0">
 								<div class="truncate font-mono text-xs font-semibold text-amber-950">{item.node.name}</div>
-								<div class="truncate text-[11px] text-amber-700/80">{item.node.tagline.replace(/\$/g, '')}</div>
+								<div class="truncate text-[11px] text-amber-700/80 [&_.katex]:text-[1em]">
+									<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+									{@html renderInlineMath(item.node.tagline)}
+								</div>
 							</div>
 							<span class="shrink-0 rounded border border-amber-200 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
 								{item.label}

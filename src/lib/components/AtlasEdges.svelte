@@ -16,29 +16,37 @@
 		width,
 		height,
 		edges,
-		hasActiveNode
+		hasActiveNode,
+		layer = 'background'
 	}: {
 		width: number;
 		height: number;
 		edges: readonly ComputedEdge[];
 		hasActiveNode: boolean;
+		layer?: 'background' | 'foreground';
 	} = $props();
+
+	const shown = $derived(
+		edges.filter((e) => (layer === 'foreground' ? e.isActive : !e.isActive))
+	);
 </script>
 
 <svg {width} {height} class="pointer-events-none absolute inset-0 overflow-visible">
-	<defs>
-		<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-		</marker>
-		<marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
-		</marker>
-		<marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
-		</marker>
-	</defs>
+	{#if layer === 'background'}
+		<defs>
+			<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+				<path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+			</marker>
+			<marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+			</marker>
+			<marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+			</marker>
+		</defs>
+	{/if}
 
-	{#each edges as edge (edge.idx)}
+	{#each shown as edge (edge.idx)}
 		{#if edge.visible}
 			{@const stroke = edge.isIncoming ? '#10b981' : edge.isOutgoing ? '#f59e0b' : '#94a3b8'}
 			{@const marker = edge.isIncoming ? 'url(#arrow-in)' : edge.isOutgoing ? 'url(#arrow-out)' : 'url(#arrow-muted)'}
@@ -56,7 +64,7 @@
 		{/if}
 	{/each}
 
-	{#each edges as edge (edge.idx)}
+	{#each shown as edge (edge.idx)}
 		{#if edge.visible && edge.isActive && edge.label}
 			{@const pillW = Math.max(48, edge.label.length * 6.6 + 16)}
 			<g transform="translate({edge.geom.mx}, {edge.geom.my})">

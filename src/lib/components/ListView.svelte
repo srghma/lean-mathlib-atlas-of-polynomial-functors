@@ -2,6 +2,7 @@
 	import { ChevronRight, FileCode2, Sparkles } from '@lucide/svelte';
 	import type { GroupDef, NodeDef } from '#lib/types.js';
 	import { KIND_META } from '#lib/data/meta.js';
+	import { renderInlineMath } from '#lib/markdown.js';
 	import Badge from './ui/Badge.svelte';
 	import RichText from './ui/RichText.svelte';
 
@@ -66,7 +67,10 @@
 							<div class="flex items-start justify-between gap-2">
 								<div class="min-w-0">
 									<div class="truncate font-mono text-sm font-bold text-slate-900">{node.name}</div>
-									<div class="mt-0.5 text-[11px] text-slate-500">{node.tagline.replace(/\$/g, '')}</div>
+									<div class="mt-0.5 text-[11px] text-slate-500 [&_.katex]:text-[1em]">
+										<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+										{@html renderInlineMath(node.tagline)}
+									</div>
 								</div>
 								<Badge class={kindMeta.badgeClass}>{kindMeta.label}</Badge>
 							</div>

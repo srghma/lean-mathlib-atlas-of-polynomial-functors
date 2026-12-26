@@ -19,6 +19,31 @@ function renderLatex(expr: string, displayMode: boolean): string {
 }
 
 /**
+ * Renders inline math ($...$) to KaTeX HTML only, leaving other text intact.
+ * Used in compact contexts (e.g. node card taglines) where full Markdown is
+ * undesirable but LaTeX should still be typeset.
+ */
+export function renderInlineMath(source: string): string {
+	if (typeof source !== 'string') {
+		fail(`Expected markdown string, got ${typeof source}`);
+	}
+	const mathTokens: MathToken[] = [];
+	const withInline = source.replace(/\$([^$\n]+?)\$/g, (_m, expr: string) => {
+		const key = `@@MATHTOK${mathTokens.length}@@`;
+		mathTokens.push({ key, expr, displayMode: false });
+		return key;
+	});
+	const escaped = withInline
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;');
+	return mathTokens.reduce(
+		(acc, tok) => acc.replace(tok.key, () => renderLatex(tok.expr, tok.displayMode)),
+		escaped
+	);
+}
+
+/**
  * Renders Markdown with KaTeX display ($$...$$) and inline ($...$) math.
  * Protects fenced/inline code spans from math matching.
  * Throws loudly on malformed LaTeX or unexpected parser output.

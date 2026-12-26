@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { GroupDef, NodeDef } from '#lib/types.js';
 	import { KIND_META } from '#lib/data/meta.js';
+	import { renderInlineMath } from '#lib/markdown.js';
 	import { cn } from '#lib/utils.js';
 	import Badge from './ui/Badge.svelte';
 
@@ -55,13 +56,15 @@
 		</Badge>
 	</div>
 
-	<div class="truncate text-[10.5px] leading-tight font-medium text-slate-600">
-		{node.tagline.replace(/\$/g, '')}
+	<div class="overflow-hidden whitespace-nowrap text-[10.5px] leading-tight font-medium text-slate-600 [&_.katex]:text-[1em]">
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html renderInlineMath(node.tagline)}
 	</div>
 
 	{#if node.h >= 96}
-		<div class="line-clamp-2 rounded-md border border-slate-100 bg-slate-50 px-1.5 py-1 text-[9.5px] leading-snug text-slate-500">
-			{node.eli5.replace(/[`*$\\]/g, '')}
+		<div class="line-clamp-2 rounded-md border border-slate-100 bg-slate-50 px-1.5 py-1 text-[9.5px] leading-snug text-slate-500 [&_.katex]:text-[1em]">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html renderInlineMath(node.eli5.replace(/[`*]/g, ''))}
 		</div>
 	{/if}
 </button>

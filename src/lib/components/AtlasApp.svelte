@@ -304,6 +304,7 @@
 						height={ATLAS.canvasH}
 						edges={computedEdges}
 						hasActiveNode={activeId !== null}
+						layer="background"
 					/>
 
 					{#each ATLAS.nodes as node (node.id)}
@@ -323,6 +324,16 @@
 							onHover={(id) => (hoveredId = id)}
 						/>
 					{/each}
+
+					<div class="pointer-events-none absolute inset-0 z-40">
+						<AtlasEdges
+							width={ATLAS.canvasW}
+							height={ATLAS.canvasH}
+							edges={computedEdges}
+							hasActiveNode={activeId !== null}
+							layer="foreground"
+						/>
+					</div>
 				</div>
 
 				<div class="absolute bottom-4 left-4 z-30 flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-md backdrop-blur">
