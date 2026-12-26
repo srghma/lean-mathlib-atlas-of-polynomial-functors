@@ -1,5 +1,9 @@
 <script lang="ts">
+	import AtlasApp from '$lib/components/AtlasApp.svelte';
 </script>
 
-<div class="min-h-screen bg-zinc-950 text-zinc-100">
-</div>
+<svelte:head>
+	<title>Lean Mathlib Atlas of Polynomial Functors</title>
+</svelte:head>
+
+<AtlasApp />
