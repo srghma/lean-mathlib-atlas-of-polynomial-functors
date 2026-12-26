@@ -1,4 +1,4 @@
-import type { NodeDef } from '$lib/types';
+import type { NodeDef } from '#lib/types.js';
 import { cell } from '../groups';
 
 export const PF_UNI_M_NODES: readonly NodeDef[] = [

@@ -63,3 +63,18 @@ export interface KindMeta {
 	readonly label: string;
 	readonly badgeClass: string;
 }
+
+export interface DirNode {
+	readonly name: string;
+	readonly path: string;
+	readonly crateNames?: string[];
+	readonly children: DirNode[];
+}
+
+export interface RepoTree {
+	readonly repoName: string;
+	readonly rootPath: string;
+	readonly scannedAt: string;
+	readonly dirCount: number;
+	readonly root: DirNode;
+}

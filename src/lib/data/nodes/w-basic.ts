@@ -1,4 +1,4 @@
-import type { NodeDef } from '$lib/types';
+import type { NodeDef } from '#lib/types.js';
 import { cell } from '../groups';
 
 export const W_BASIC_NODES: readonly NodeDef[] = [

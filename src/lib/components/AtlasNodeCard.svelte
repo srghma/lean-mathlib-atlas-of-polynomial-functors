@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { GroupDef, NodeDef } from '$lib/types';
-	import { KIND_META } from '$lib/data/meta';
-	import { cn } from '$lib/utils';
+	import type { GroupDef, NodeDef } from '#lib/types.js';
+	import { KIND_META } from '#lib/data/meta.js';
+	import { cn } from '#lib/utils.js';
 	import Badge from './ui/Badge.svelte';
 
 	let {

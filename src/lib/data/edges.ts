@@ -1,4 +1,4 @@
-import type { EdgeDef } from '$lib/types';
+import type { EdgeDef } from '#lib/types.js';
 
 export const EDGES: readonly EdgeDef[] = [
 	// External -> W/Basic

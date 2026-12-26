@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Check, Copy } from '@lucide/svelte';
-	import { highlightCode } from '$lib/highlight';
+	import { highlightCode } from '#lib/highlight.js';
 	import Button from './Button.svelte';
 
 	let { code, label = 'Lean 4 (highlighted as Haskell)' }: { code: string; label?: string } =

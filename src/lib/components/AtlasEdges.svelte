@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { BezierGeom } from '$lib/graph';
+	import type { BezierGeom } from '#lib/graph.js';
 
 	export interface ComputedEdge {
 		readonly idx: number;

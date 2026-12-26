@@ -25,7 +25,7 @@
 			</div>
 			<div class="flex items-start gap-2">
 				<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
-				<RichText content="**Col 1 — Univariate:** `PFunctor` ($P(\\alpha)=\\Sigma a, \\alpha^{B\\,a}$), `M` ($\\nu P$), and univariate `QPF`." />
+				<RichText content={"**Col 1 — Univariate:** `PFunctor` ($P(\\alpha)=\\Sigma a, \\alpha^{B\\,a}$), `M` ($\\nu P$), and univariate `QPF`."} />
 			</div>
 			<div class="flex items-start gap-2">
 				<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
@@ -37,7 +37,7 @@
 			</div>
 			<div class="flex items-start gap-2">
 				<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-600"></span>
-				<RichText content="**Col 4 — MvQPF Fixpoints:** `Fix` ($\\mu F$) quotients `P.W`; `Cofix` ($\\nu F$) quotients `P.M` via `Mcongr`." />
+				<RichText content={"**Col 4 — MvQPF Fixpoints:** `Fix` ($\\mu F$) quotients `P.W`; `Cofix` ($\\nu F$) quotients `P.M` via `Mcongr`."} />
 			</div>
 		</div>
 	</div>

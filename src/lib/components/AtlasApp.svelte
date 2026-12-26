@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { FileCode2, Maximize2, ZoomIn, ZoomOut } from '@lucide/svelte';
-	import { ATLAS } from '$lib/data';
+	import { ATLAS } from '#lib/data/index.js';
 	import {
 		buildGroupMap,
 		buildNodeMap,
@@ -10,9 +10,9 @@
 		getOutgoing,
 		requireGroup,
 		requireNode
-	} from '$lib/graph';
-	import type { EdgeMode, GroupDef, NodeDef, NodeKind, ViewMode } from '$lib/types';
-	import { assertNever } from '$lib/utils';
+	} from '#lib/graph.js';
+	import type { EdgeMode, GroupDef, NodeDef, NodeKind, ViewMode } from '#lib/types.js';
+	import { assertNever } from '#lib/utils.js';
 	import AtlasEdges, { type ComputedEdge } from './AtlasEdges.svelte';
 	import AtlasNodeCard from './AtlasNodeCard.svelte';
 	import AtlasToolbar from './AtlasToolbar.svelte';

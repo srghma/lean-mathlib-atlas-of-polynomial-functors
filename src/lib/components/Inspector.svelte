@@ -3,9 +3,9 @@
 		X, ArrowRight, ArrowLeft, Crosshair, FileCode2,
 		Sparkles, BookOpen, Wrench
 	} from '@lucide/svelte';
-	import type { GroupDef, NodeDef } from '$lib/types';
-	import type { NodeConnection } from '$lib/graph';
-	import { KIND_META } from '$lib/data/meta';
+	import type { GroupDef, NodeDef } from '#lib/types.js';
+	import type { NodeConnection } from '#lib/graph.js';
+	import { KIND_META } from '#lib/data/meta.js';
 	import Badge from './ui/Badge.svelte';
 	import Button from './ui/Button.svelte';
 	import CodeBlock from './ui/CodeBlock.svelte';

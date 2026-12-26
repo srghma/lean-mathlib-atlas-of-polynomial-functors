@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { DirNode, RepoTree } from '../src/lib/data/types';
+import type { DirNode, RepoTree } from '../src/lib/types';
 
 const DEFAULT_SUI = '/home/srghma/projects/sui';
 const DEFAULT_APTOS = '/home/srghma/projects/aptos-core';
@@ -109,7 +109,7 @@ function buildTree(repoName: string, rawRoot: string): RepoTree {
 	}
 
 	const sortChildren = (node: DirNode) => {
-		node.children.sort((a, b) => a.name.localeCompare(b.name));
+		node.children.sort((a: DirNode, b: DirNode) => a.name.localeCompare(b.name));
 		for (const child of node.children) sortChildren(child);
 	};
 	sortChildren(root);

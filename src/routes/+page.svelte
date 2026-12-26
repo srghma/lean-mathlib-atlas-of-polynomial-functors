@@ -1,5 +1,5 @@
 <script lang="ts">
-	import AtlasApp from '$lib/components/AtlasApp.svelte';
+	import AtlasApp from '#lib/components/AtlasApp.svelte';
 </script>
 
 <svelte:head>

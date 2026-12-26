@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Layers } from '@lucide/svelte';
-	import type { GroupDef, NodeKind, ViewMode } from '$lib/types';
+	import type { GroupDef, NodeKind, ViewMode } from '#lib/types.js';
 
 	let {
 		view,

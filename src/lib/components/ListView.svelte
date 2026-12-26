@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ChevronRight, FileCode2, Sparkles } from '@lucide/svelte';
-	import type { GroupDef, NodeDef } from '$lib/types';
-	import { KIND_META } from '$lib/data/meta';
+	import type { GroupDef, NodeDef } from '#lib/types.js';
+	import { KIND_META } from '#lib/data/meta.js';
 	import Badge from './ui/Badge.svelte';
 	import RichText from './ui/RichText.svelte';
 

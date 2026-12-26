@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { renderMarkdown } from '$lib/markdown';
-	import { cn } from '$lib/utils';
+	import { renderMarkdown } from '#lib/markdown.js';
+	import { cn } from '#lib/utils.js';
 
 	let { content, class: className = '' }: { content: string; class?: string } = $props();
 

@@ -1,5 +1,5 @@
-import { validateAtlas } from '$lib/graph';
-import type { AtlasGraph } from '$lib/types';
+import { validateAtlas } from '#lib/graph.js';
+import type { AtlasGraph } from '#lib/types.js';
 import { CANVAS_H, CANVAS_W, GROUPS } from './groups';
 import { EDGES } from './edges';
 import { EXTERNAL_NODES } from './nodes/external';

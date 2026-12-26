@@ -1,4 +1,4 @@
-import type { KindMeta, NodeKind } from '$lib/types';
+import type { KindMeta, NodeKind } from '#lib/types.js';
 
 export const KIND_META: Readonly<Record<NodeKind, KindMeta>> = {
 	structure: { label: 'structure', badgeClass: 'bg-indigo-100 text-indigo-700 border-indigo-200' },

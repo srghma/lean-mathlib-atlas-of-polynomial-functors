@@ -1,5 +1,5 @@
-import type { GroupDef } from '$lib/types';
-import { buildGroupMap, requireGroup } from '$lib/graph';
+import type { GroupDef } from '#lib/types.js';
+import { buildGroupMap, requireGroup } from '#lib/graph.js';
 
 export const CANVAS_W = 2660;
 export const CANVAS_H = 1850;

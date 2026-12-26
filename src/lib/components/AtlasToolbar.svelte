@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Compass, GitBranch, List, Map as MapIcon, Search, X } from '@lucide/svelte';
-	import type { EdgeMode, ViewMode } from '$lib/types';
+	import type { EdgeMode, ViewMode } from '#lib/types.js';
 
 	let {
 		view,
